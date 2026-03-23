@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - SnapPortal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">📷 SnapPortal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">My Bookings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/book">Book a Shoot</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger" href="/login">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="mb-0">My Dashboard</h2>
+                <p class="text-muted mb-0">Hello, Client 👋</p>
+            </div>
+            <a href="/book" class="btn btn-dark">+ New Booking</a>
+        </div>
+        
+        <input type="text" id="tableSearch" class="form-control mb-3" placeholder="Search bookings...">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Shoot Type</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Notes</th>
+                        <th>Status</th>
+                        <th>Submitted On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Wedding</td>
+                        <td>2024-12-01</td>
+                        <td>Hyderabad</td>
+                        <td>Full day coverage</td>
+                        <td><span class="badge bg-success">Confirmed</span></td>
+                        <td>2024-10-01</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Birthday</td>
+                        <td>2024-11-15</td>
+                        <td>Secunderabad</td>
+                        <td><span class="text-muted">—</span></td>
+                        <td><span class="badge bg-warning text-dark">Pending</span></td>
+                        <td>2024-10-05</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row g-3 mt-2">
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center">
+                    <div class="fs-4 fw-bold">2</div>
+                    <div class="text-muted small">Total Bookings</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center">
+                    <div class="fs-4 fw-bold text-warning">1</div>
+                    <div class="text-muted small">Pending</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-3 border rounded text-center">
+                    <div class="fs-4 fw-bold text-success">1</div>
+                    <div class="text-muted small">Confirmed</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-top mt-5 py-3 text-center text-muted small">
+        <div class="container">&copy; 2024 SnapPortal &mdash; Freelance Photographer Client Portal</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+    $(document).ready(function () {
+        $("#tableSearch").on("keyup", function () {
+            var value = $(this).val().toLowerCase();
+            $("table tbody tr").filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
