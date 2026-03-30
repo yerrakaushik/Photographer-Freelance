@@ -3,148 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Freelance Photographer</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Home - SnapPortal Photographer Portal</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="/">📷 SnapPortal</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="/photographers">Photographers</a></li>
+    <nav class="main-nav">
+        <div class="app-container flex items-center justify-between">
+            <a href="/" class="logo">📷 SnapPortal</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/photographers">Photographers</a></li>
                 {% if session.get('client_id') %}
-                <li class="nav-item"><a class="nav-link" href="/dashboard">My Bookings</a></li>
-                <li class="nav-item"><a class="nav-link text-danger" href="/logout">Logout</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout" class="btn-danger">Logout</a></li>
                 {% else %}
-                <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
-                <li class="nav-item"><a class="nav-link btn btn-sm btn-dark text-white ms-2" href="/register">Sign Up</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register" class="btn btn-primary btn-sm">Join Now</a></li>
                 {% endif %}
             </ul>
         </div>
-    </div>
-</nav>
+    </nav>
 
-<div class="container py-4">
-    <!-- HERO SECTION -->
-    <div class="text-center py-5">
-        <h1 class="display-5 fw-bold">Freelance Photographer Client Portal</h1>
-        <p class="lead text-muted mt-3">
-            Book photoshoots, track your requests, and connect with your photographer — all in one place.
-        </p>
+    <div class="app-container section-py">
+        <div class="hero">
+            <h1>Capture Your Best Moments</h1>
+            <p>
+                The ultimate platform to discover, book, and collaborate with top-tier freelance photographers. Clean, simple, and professional.
+            </p>
+            <div class="flex items-center justify-center gap-2">
+                {% if session.get('client_id') %}
+                <a href="/dashboard" class="btn btn-primary">My Dashboard</a>
+                <a href="/photographers" class="btn btn-outline">Find Photographers</a>
+                {% else %}
+                <a href="/register" class="btn btn-primary">Get Started Today</a>
+                <a href="/login" class="btn btn-outline">Client Login</a>
+                {% endif %}
+            </div>
+        </div>
+
         <div class="mt-4">
-            {% if session.get('client_id') %}
-                <a href="/templates\dashboard.html" class="btn btn-dark btn-lg me-2">Go to Dashboard</a>
-                <a href="/photographers.html" class="btn btn-outline-secondary btn-lg">Find a Photographer</a>
-            {% else %}
-                <a href="/register" class="btn btn-dark btn-lg me-2">Get Started</a>
-                <a href="/login" class="btn btn-outline-secondary btn-lg">Login</a>
-            {% endif %}
-        </div>
-    </div>
-
-    <hr>
-
-    <!-- FEATURES SECTION: Bootstrap grid with 3 cards -->
-    <div class="row mt-5 g-4">
-        <!-- Card 1 -->
-        <div class="col-md-4">
-            <div class="card h-100 border">
-                <div class="card-body">
-                    <h5 class="card-title">📅 Book a Shoot</h5>
-                    <p class="card-text text-muted">
-                        Submit a booking request with your preferred date, location, and shoot type. Simple and fast.
-                    </p>
+            <h2 class="mb-2">How it Works</h2>
+            <div class="grid-3">
+                <div class="card card-content box-wedding">
+                    <h3>📅 Easy Booking</h3>
+                    <p class="mt-1">Browse portfolios and book your session in just a few clicks. No hassle, no long waits.</p>
+                </div>
+                <div class="card card-content box-nature">
+                    <h3>🗂️ Track Progress</h3>
+                    <p class="mt-1">Use your dashboard to monitor your requests and communicate directly with photographers.</p>
+                </div>
+                <div class="card card-content box-urban">
+                    <h3>📬 Instant Updates</h3>
+                    <p class="mt-1">Receive notifications as soon as your photographer confirms or updates your shoot status.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Card 2 -->
-        <div class="col-md-4">
-            <div class="card h-100 border">
-                <div class="card-body">
-                    <h5 class="card-title">🗂️ Track Your Requests</h5>
-                    <p class="card-text text-muted">
-                        Log in to your personal dashboard and view all your booking requests and their current status.
-                    </p>
+        <div class="mt-4">
+            <h2 class="mb-2">Service Categories</h2>
+            <div class="grid-3">
+                <div class="card card-content box-wedding">
+                    <strong>👰 Wedding & Events</strong>
+                    <p class="mt-1 small">Timeless memories of your most special days.</p>
                 </div>
-            </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="col-md-4">
-            <div class="card h-100 border">
-                <div class="card-body">
-                    <h5 class="card-title">📬 Stay Updated</h5>
-                    <p class="card-text text-muted">
-                        Your photographer reviews each request and updates the status so you always know what's happening.
-                    </p>
+                <div class="card card-content box-portrait">
+                    <strong>👤 Portraits & Fashion</strong>
+                    <p class="mt-1 small">Elevate your personal brand with professional shots.</p>
                 </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- SHOOT TYPES SECTION -->
-    <div class="mt-5">
-        <h4>Available Shoot Types</h4>
-        <p class="text-muted">We cover a range of photography services:</p>
-
-        <!-- Bootstrap row: 2 columns on medium screens -->
-        <div class="row g-3">
-            <div class="col-md-6">
-                <div class="p-3 border rounded">
-                    <strong>👰 Wedding</strong>
-                    <p class="mb-0 text-muted small">Full-day or half-day coverage for your special day.</p>
+                <div class="card card-content box-corporate">
+                    <strong>🏢 Corporate & Commercial</strong>
+                    <p class="mt-1 small">High-quality imagery for modern businesses.</p>
                 </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="p-3 border rounded">
-                    <strong>🎂 Birthday</strong>
-                    <p class="mb-0 text-muted small">Fun and candid shots for birthday celebrations.</p>
+                <div class="card card-content box-nature">
+                    <strong>🌿 Nature & Landscape</strong>
+                    <p class="mt-1 small">Beautiful fine art photography for your space.</p>
                 </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="p-3 border rounded">
-                    <strong>🏢 Corporate</strong>
-                    <p class="mb-0 text-muted small">Professional headshots and event coverage.</p>
+                <div class="card card-content box-urban">
+                    <strong>🏙️ Street & Urban</strong>
+                    <p class="mt-1 small">Raw, authentic stories captured in the city.</p>
                 </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="p-3 border rounded">
-                    <strong>👨‍👩‍👧 Family</strong>
-                    <p class="mb-0 text-muted small">Outdoor or studio family portraits.</p>
-                </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="p-3 border rounded">
-                    <strong>📸 Portfolio</strong>
-                    <p class="mb-0 text-muted small">Build your personal or model portfolio.</p>
-                </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="p-3 border rounded">
+                <div class="card card-content box-corporate">
                     <strong>🎓 Graduation</strong>
-                    <p class="mb-0 text-muted small">Capture your achievement in style.</p>
+                    <p class="mt-1 small">Celebrate your academic milestones in style.</p>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <footer class="text-center section-py" style="border-top: 1px solid var(--border);">
+        <p class="small text-muted">&copy; 2024 SnapPortal &mdash; The Photographer Client Portal</p>
+    </footer>
+
 </body>
 </html>

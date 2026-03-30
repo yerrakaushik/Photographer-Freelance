@@ -4,60 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Photographers - SnapPortal</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">📷 SnapPortal</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold text-dark" href="/photographers">Photographers</a></li>
-                    {% if session.get('client_id') %}
-                    <li class="nav-item"><a class="nav-link" href="/dashboard">My Bookings</a></li>
-                    <li class="nav-item"><a class="nav-link text-danger" href="/logout">Logout</a></li>
-                    {% else %}
-                    <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
-                    <li class="nav-item"><a class="nav-link btn btn-sm btn-dark text-white ms-2" href="/register">Sign Up</a></li>
-                    {% endif %}
-                </ul>
-            </div>
+
+    <nav class="main-nav">
+        <div class="app-container flex items-center justify-between">
+            <a href="/" class="logo">📷 SnapPortal</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/photographers" style="font-weight: 700;">Photographers</a></li>
+                {% if session.get('client_id') %}
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout" class="btn-danger">Logout</a></li>
+                {% else %}
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register" class="btn btn-primary btn-sm">Join Now</a></li>
+                {% endif %}
+            </ul>
         </div>
     </nav>
 
-    <main class="container py-5">
-        <div class="text-center mb-5">
-            <h2 class="display-6 fw-bold">Our Photographers</h2>
-            <p class="text-muted">Browse our talented professionals and find the perfect match for your shoot.</p>
+    <div class="app-container section-py">
+        <div class="text-center">
+            <h1>Our Expert Photographers</h1>
+            <p class="text-muted">Explore the talent and find the perfect match for your next project.</p>
         </div>
 
-        <div class="row g-4">
+        <div class="grid-3 mt-4">
             {% for photographer in photographers %}
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm text-center">
-                    <img src="{{ photographer.image }}" class="card-img-top" alt="{{ photographer.name }}" style="height: 250px; object-fit: cover;">
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title fw-bold">{{ photographer.name }}</h5>
-                        <p class="text-primary mb-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">{{ photographer.specialty }}</p>
-                        <p class="card-text text-muted flex-grow-1">{{ photographer.bio }}</p>
-                        <a href="/photographer/{{ photographer.id }}" class="btn btn-outline-dark mt-auto">View Gallery & Book</a>
+            <div class="card">
+                <img src="{{ photographer.image }}" class="card-img" alt="{{ photographer.name }}">
+                <div class="card-content">
+                    <span class="card-tag">{{ photographer.specialty }}</span>
+                    <h2 class="card-title">{{ photographer.name }}</h2>
+                    <p class="text-muted small mb-2">{{ photographer.bio }}</p>
+                    
+                    <div style="font-size: 0.85rem; margin-bottom: 20px;">
+                        <div class="flex items-center gap-1 mb-1">
+                            <span>📧</span><a href="mailto:{{ photographer.email }}" style="color: var(--text-main); text-decoration: none;">{{ photographer.email }}</a>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span>📞</span><a href="tel:{{ photographer.phone }}" style="color: var(--text-main); text-decoration: none;">{{ photographer.phone }}</a>
+                        </div>
                     </div>
+                    
+                    <a href="/photographer/{{ photographer.id }}" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">View Full Gallery & Book</a>
                 </div>
             </div>
             {% endfor %}
         </div>
-    </main>
+    </div>
 
-    <footer class="border-top mt-5 py-3 text-center text-muted small">
-        <div class="container">&copy; 2024 SnapPortal &mdash; Freelance Photographer Client Portal</div>
+    <footer class="text-center section-py" style="border-top: 1px solid var(--border);">
+        <p class="small text-muted">&copy; 2024 SnapPortal &mdash; The Photographer Client Portal</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

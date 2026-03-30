@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - SnapPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="main-nav">
+        <div class="app-container flex items-center justify-between">
+            <a href="/" class="logo">📷 SnapPortal</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/photographers">Photographers</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout" class="btn-danger">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container section-py">
+        <div class="card" style="max-width: 600px; margin: 0 auto; padding: 40px;">
+            <h1 class="mb-1 text-center">Edit Your Profile</h1>
+            <p class="text-muted text-center mb-2">Keep your contact information up to date.</p>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label class="label">Full Name</label>
+                    <input type="text" name="name" class="input" value="{{ session.get('client_name') }}" required>
+                </div>
+                <div class="form-group">
+                    <label class="label">Email Address</label>
+                    <input type="email" name="email" class="input" value="{{ session.get('client_email') }}" required>
+                </div>
+                <div class="form-group">
+                    <label class="label">Phone Number</label>
+                    <input type="tel" name="phone" class="input" value="{{ session.get('client_phone') }}" required>
+                </div>
+                
+                <div class="flex items-center justify-between mt-2">
+                    <a href="/dashboard" class="btn btn-outline btn-sm">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="text-center section-py" style="border-top: 1px solid var(--border);">
+        <p class="small text-muted">&copy; 2024 SnapPortal &mdash; The Photographer Client Portal</p>
+    </footer>
+
+</body>
+</html>

@@ -4,126 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book a Shoot - SnapPortal</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">📷 SnapPortal</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/photographers">Photographers</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/dashboard">My Bookings</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold text-dark" href="/book">Book a Shoot</a></li>
-                    <li class="nav-item"><a class="nav-link text-danger" href="/logout">Logout</a></li>
-                </ul>
-            </div>
+
+    <nav class="main-nav">
+        <div class="app-container flex items-center justify-between">
+            <a href="/" class="logo">📷 SnapPortal</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/photographers">Photographers</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout" class="btn-danger">Logout</a></li>
+            </ul>
         </div>
     </nav>
 
-    <main class="container my-4">
-        <!-- Content from book.html -->
-        <div class="row">
-            <div class="col-md-7 offset-md-2">
-                <h2 class="mb-1">Book a Photoshoot</h2>
-                <p class="text-muted mb-4">Fill in the details below and we'll get back to you shortly.</p>
-                <form id="bookingForm" action="/book" method="POST" novalidate>
-                    <div class="mb-3">
-                        <label for="photographer_id" class="form-label">Select Photographer <span class="text-muted">(optional)</span></label>
-                        <select class="form-select" id="photographer_id" name="photographer_id">
-                            <option value="">-- Any Available Photographer --</option>
+    <div class="app-container section-py">
+        <div class="card" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: row; align-items: stretch; padding: 0;">
+            <div style="flex: 1; padding: 40px; border-right: 1px solid var(--border);">
+                <h1 class="mb-1">Book Your Shoot</h1>
+                <p class="text-muted mb-2">Fill in the details and we'll connect you with the photographer.</p>
+
+                <form action="/book" method="POST">
+                    <div class="form-group">
+                        <label class="label">Select Photographer</label>
+                        <select name="photographer_id" class="input" required>
+                            <option value="">-- Choose a Photographer --</option>
                             {% for p in photographers %}
-                            <option value="{{ p.id }}" {% if preselected_id == p.id %}selected{% endif %}>{{ p.name }} ({{ p.specialty }})</option>
+                                <option value="{{ p.id }}" {% if preselected_id == p.id %}selected{% endif %}>{{ p.name }} ({{ p.specialty }})</option>
                             {% endfor %}
                         </select>
                     </div>
-                    <div class="mb-3">
-                        <label for="shoot_type" class="form-label">Shoot Type <span class="text-danger">*</span></label>
-                        <select class="form-select" id="shoot_type" name="shoot_type">
-                            <option value="">-- Select a shoot type --</option>
-                            <option value="Wedding">Wedding</option>
-                            <option value="Birthday">Birthday</option>
-                            <option value="Corporate">Corporate</option>
-                            <option value="Family">Family</option>
-                            <option value="Portfolio">Portfolio</option>
-                            <option value="Graduation">Graduation</option>
+
+                    <div class="form-group">
+                        <label class="label">Shoot Type</label>
+                        <select name="shoot_type" class="input" required>
+                            <option value="Wedding">Wedding & Events</option>
+                            <option value="Portrait">Portraits & Fashion</option>
+                            <option value="Nature">Nature & Landscape</option>
+                            <option value="Urban">Street & Urban</option>
+                            <option value="Corporate">Corporate & Commercial</option>
                             <option value="Other">Other</option>
                         </select>
-                        <div class="text-danger small mt-1" id="typeError" style="display:none;">Please select a shoot type.</div>
                     </div>
-                    <div class="mb-3">
-                        <label for="shoot_date" class="form-label">Preferred Date <span class="text-danger">*</span></label>
-                        <input type="date" class="form-control" id="shoot_date" name="shoot_date">
-                        <div class="text-danger small mt-1" id="dateError" style="display:none;">Please select a future date.</div>
+
+                    <div class="grid-3 gap-1 mb-2">
+                        <div class="form-group">
+                            <label class="label">Preferred Date</label>
+                            <input type="date" name="shoot_date" class="input" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="label">Location</label>
+                            <input type="text" name="location" class="input" placeholder="City or Specific Address" required>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="location" name="location" placeholder="e.g. Hyderabad, Jubilee Hills">
-                        <div class="text-danger small mt-1" id="locationError" style="display:none;">Location is required.</div>
+
+                    <div class="form-group">
+                        <label class="label">Special Instructions / Message</label>
+                        <textarea name="message" class="input" rows="4" placeholder="Any specific requirements..."></textarea>
                     </div>
-                    <div class="mb-3">
-                        <label for="message" class="form-label">Additional Notes <span class="text-muted">(optional)</span></label>
-                        <textarea class="form-control" id="message" name="message" rows="3" placeholder="Any specific requirements, theme, or details..."></textarea>
-                    </div>
-                    <small class="text-muted" id="charCount">0 / 300 characters</small>
-                    <div class="mt-3">
-                        <button type="submit" class="btn btn-dark">Submit Booking Request</button>
-                        <a href="/dashboard" class="btn btn-outline-secondary ms-2">Cancel</a>
-                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Booking Request</button>
+                    <p class="small text-muted mt-2 text-center">Your photographer will review and contact you via email.</p>
                 </form>
             </div>
+            
+            <div style="flex: 0.4; background: var(--bg-light); padding: 40px; display: flex; flex-direction: column; justify-content: center;">
+                <h3 class="mb-1">Why Book Here?</h3>
+                <ul class="text-muted small flex-col gap-1" style="list-style: none;">
+                    <li>✅ Verified Professionals</li>
+                    <li>✅ Direct Communication</li>
+                    <li>✅ Secure Portfolios</li>
+                    <li>✅ Hassle-free Planning</li>
+                </ul>
+                <div class="mt-4 text-center">
+                    <span style="font-size: 3rem;">📸</span>
+                </div>
+            </div>
         </div>
-    </main>
+    </div>
 
-    <footer class="border-top mt-5 py-3 text-center text-muted small">
-        <div class="container">&copy; 2024 SnapPortal &mdash; Freelance Photographer Client Portal</div>
+    <footer class="text-center section-py" style="border-top: 1px solid var(--border);">
+        <p class="small text-muted">&copy; 2024 SnapPortal &mdash; The Photographer Client Portal</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="../static/js/script.js"></script>
-    <script>
-    $(document).ready(function () {
-        $("#message").on("input", function () {
-            var len = $(this).val().length;
-            $("#charCount").text(len + " / 300 characters");
-            if (len > 300) {
-                $(this).val($(this).val().substring(0, 300));
-                $("#charCount").text("300 / 300 characters").addClass("text-danger");
-            } else {
-                $("#charCount").removeClass("text-danger");
-            }
-        });
-        var today = new Date().toISOString().split("T")[0];
-        $("#shoot_date").attr("min", today);
-        $("#bookingForm").on("submit", function (e) {
-            var isValid = true;
-            $(".text-danger.small").hide();
-            if ($("#shoot_type").val() === "") {
-                $("#typeError").show();
-                isValid = false;
-            }
-            var selectedDate = $("#shoot_date").val();
-            if (selectedDate === "" || selectedDate < today) {
-                $("#dateError").show();
-                isValid = false;
-            }
-            if ($("#location").val().trim() === "") {
-                $("#locationError").show();
-                isValid = false;
-            }
-            if (!isValid) {
-                e.preventDefault();
-            } else {
-                $("button[type=submit]").text("Submitting...").prop("disabled", true);
-            }
-        });
-    });
-    </script>
 </body>
 </html>

@@ -3,69 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ photographer.name }}'s Gallery - SnapPortal</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>{{ photographer.name }} Portfolio - SnapPortal</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">📷 SnapPortal</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold text-dark" href="/photographers">Photographers</a></li>
-                    {% if session.get('client_id') %}
-                    <li class="nav-item"><a class="nav-link" href="/dashboard">My Bookings</a></li>
-                    <li class="nav-item"><a class="nav-link text-danger" href="/logout">Logout</a></li>
-                    {% else %}
-                    <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
-                    <li class="nav-item"><a class="nav-link btn btn-sm btn-dark text-white ms-2" href="/register">Sign Up</a></li>
-                    {% endif %}
-                </ul>
-            </div>
+
+    <nav class="main-nav">
+        <div class="app-container flex items-center justify-between">
+            <a href="/" class="logo">📷 SnapPortal</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/photographers">Photographers</a></li>
+                {% if session.get('client_id') %}
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout" class="btn-danger">Logout</a></li>
+                {% else %}
+                <li><a href="/login">Login</a></li>
+                <li><a href="/register" class="btn btn-primary btn-sm">Join Now</a></li>
+                {% endif %}
+            </ul>
         </div>
     </nav>
 
-    <main class="container py-5">
-        <div class="row mb-5 align-items-center">
-            <div class="col-md-4 text-center">
-                <img src="{{ photographer.image }}" alt="{{ photographer.name }}" class="rounded-circle img-thumbnail shadow-sm" style="width: 200px; height: 200px; object-fit: cover;">
-            </div>
-            <div class="col-md-8">
-                <h2 class="display-5 fw-bold">{{ photographer.name }}</h2>
-                <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 1px;">{{ photographer.specialty }}</h5>
-                <p class="lead text-muted">{{ photographer.bio }}</p>
-                <div class="mt-4">
-                    <a href="/book?photographer_id={{ photographer.id }}" class="btn btn-dark btn-lg">Book {{ photographer.name }}</a>
-                    <a href="/photographers" class="btn btn-outline-secondary btn-lg ms-2">Back to Photographers</a>
+    <div class="app-container section-py">
+        <div class="flex items-center gap-4 mb-4">
+            <img src="{{ photographer.image }}" alt="{{ photographer.name }}" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg-white); box-shadow: var(--shadow);">
+            <div>
+                <span class="card-tag">{{ photographer.specialty }}</span>
+                <h1 style="font-size: 2.5rem; line-height: 1.1;">{{ photographer.name }}</h1>
+                <p class="text-muted mt-1" style="max-width: 600px;">{{ photographer.bio }}</p>
+                
+                <div class="flex items-center gap-2 mt-2">
+                    <a href="/book?photographer_id={{ photographer.id }}" class="btn btn-primary">Book {{ photographer.name.split(' ')[0] }} Now</a>
+                    <a href="mailto:{{ photographer.email }}" class="btn btn-outline btn-sm">Contact via Email</a>
                 </div>
             </div>
         </div>
 
-        <h4 class="mb-4">Portfolio Gallery</h4>
-        <div class="row g-3 masonry-grid">
-            {% for image_url in photographer.portfolio %}
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0 shadow-sm overflow-hidden h-100">
-                    <img src="{{ image_url }}" class="card-img-top w-100" alt="Portfolio Image" style="object-fit: cover; aspect-ratio: 1/1;">
+        <div class="mt-4">
+            <h2 class="mb-2">Portfolio Gallery</h2>
+            <div class="grid-3">
+                {% for img in photographer.portfolio %}
+                <div class="card" style="border: none; box-shadow: none;">
+                    <img src="{{ img }}" class="card-img" alt="Work by {{ photographer.name }}" style="height: 350px; border-radius: var(--radius-md);">
                 </div>
-            </div>
-            {% endfor %}
-            <div class="col-12 mt-4 text-center text-muted">
-                <p>More images coming soon...</p>
+                {% endfor %}
             </div>
         </div>
-    </main>
 
-    <footer class="border-top mt-5 py-3 text-center text-muted small">
-        <div class="container">&copy; 2024 SnapPortal &mdash; Freelance Photographer Client Portal</div>
+        <div class="mt-4 text-center section-py" style="background: var(--bg-white); border-radius: var(--radius-lg); border: 1px solid var(--border);">
+            <h3>Ready to collaborate?</h3>
+            <p class="text-muted mb-2">Book a session with {{ photographer.name }} today and capture your story.</p>
+            <a href="/book?photographer_id={{ photographer.id }}" class="btn btn-primary btn-lg">Reserve a Date</a>
+        </div>
+    </div>
+
+    <footer class="text-center section-py" style="border-top: 1px solid var(--border);">
+        <p class="small text-muted">&copy; 2024 SnapPortal &mdash; The Photographer Client Portal</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

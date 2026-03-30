@@ -3,63 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking Submitted - SnapPortal</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Booking Successful! - SnapPortal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">📷 SnapPortal</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/dashboard">My Bookings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/book">Book a Shoot</a></li>
-                    <li class="nav-item"><a class="nav-link text-danger" href="/login">Logout</a></li>
-                </ul>
-            </div>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+    <nav class="main-nav">
+        <div class="app-container flex items-center justify-between">
+            <a href="/" class="logo">📷 SnapPortal</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/logout" class="btn-danger">Logout</a></li>
+            </ul>
         </div>
     </nav>
 
-    <main class="container my-4">
-        <div class="text-center py-5">
-            <div style="font-size: 4rem;">✅</div>
-            <h2 class="mt-3">Booking Request Submitted!</h2>
-            <p class="text-muted mt-2">
-                Thank you, <strong>Client</strong>!<br>
-                Your photoshoot request has been received. We'll review it and get back to you soon.
-            </p>
-            <div class="mt-4">
-                <a href="/dashboard" class="btn btn-dark me-2">View My Bookings</a>
-                <a href="/book" class="btn btn-outline-secondary">Book Another Shoot</a>
-            </div>
-        </div>
-    </main>
+    <div class="app-container flex items-center justify-center section-py" style="flex: 1;">
+        <div class="card text-center" style="width: 100%; max-width: 500px; padding: 60px 40px;">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🎉</div>
+            <h1 class="mb-1">Booking Received!</h1>
+            <p class="text-muted mb-4">Your request has been submitted successfully. The photographer will review your details and get back to you shortly.</p>
 
-    <footer class="border-top mt-5 py-3 text-center text-muted small">
-        <div class="container">&copy; 2024 SnapPortal &mdash; Freelance Photographer Client Portal</div>
+            <div class="flex items-center justify-center gap-2">
+                <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+                <a href="/" class="btn btn-outline">Back to Home</a>
+            </div>
+            
+            <p class="small text-muted mt-4">A confirmation email has been sent to {{ session.get('client_email') }}.</p>
+        </div>
+    </div>
+
+    <footer class="text-center section-py" style="border-top: 1px solid var(--border);">
+        <p class="small text-muted">&copy; 2024 SnapPortal &mdash; The Photographer Client Portal</p>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script>
-    $(document).ready(function () {
-        var countdown = 5;
-        var $msg = $("<p class='text-muted small mt-3'>Redirecting to dashboard in <strong id='count'>" + countdown + "</strong> seconds...</p>");
-        $(".text-center").append($msg);
-        var timer = setInterval(function () {
-            countdown--;
-            $("#count").text(countdown);
-            if (countdown <= 0) {
-                clearInterval(timer);
-                window.location.href = "/dashboard";
-            }
-        }, 1000);
-    });
-    </script>
 </body>
 </html>

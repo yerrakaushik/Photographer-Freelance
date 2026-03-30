@@ -1,18 +1,23 @@
 from flask import Flask, render_template, request, redirect, session, flash, url_for
 from datetime import datetime
+import sqlite3
 
 app = Flask(__name__)
-app.secret_key = "photographer_portal_secret_key_2024"
+app.secret_key = "photographer_portal_secret_ke y_2024"
 
-# In-memory mock storage (no database)
-mock_bookings = []
+def get_db():
+    conn = sqlite3.connect("portal.db")
+    conn.row_factory = sqlite3.Row
+    return conn
 
 photographers = [
     {
         "id": 1,
-        "name": "Alex Jenkins",
+        "name": "Deepak V",
         "specialty": "Wedding & Events",
         "bio": "Capturing your special moments with a cinematic touch.",
+        "email": "deepak.v@google.com",
+        "phone": "+91 98765 43210",
         "image": "https://images.unsplash.com/photo-1554048612-b6a482bc6da8?auto=format&fit=crop&q=80&w=400",
         "portfolio": [
             "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=600",
@@ -25,6 +30,8 @@ photographers = [
         "name": "Sarah Miller",
         "specialty": "Portraits & Fashion",
         "bio": "Vibrant and aesthetic portraits for your personal brand.",
+        "email": "sarah.miller@google.com",
+        "phone": "+91 91234 56789",
         "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=400",
         "portfolio": [
             "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=600",
@@ -36,10 +43,38 @@ photographers = [
         "name": "David Chen",
         "specialty": "Corporate & Commercial",
         "bio": "Professional and crisp imagery for modern businesses.",
+        "email": "david.chen@google.com",
+        "phone": "+91 93456 78901",
         "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=400",
         "portfolio": [
             "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600",
             "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=600"
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Elena Rodriguez",
+        "specialty": "Nature & Landscape",
+        "bio": "Bringing the breath of the outdoors into your home through stunning photography.",
+        "email": "elena.rodriguez@google.com",
+        "phone": "+91 92345 67890",
+        "image": "https://images.unsplash.com/photo-1581456485147-bc45bd71433d?auto=format&fit=crop&q=80&w=400",
+        "portfolio": [
+            "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=600",
+            "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=600"
+        ]
+    },
+    {
+        "id": 5,
+        "name": "Kevin Song",
+        "specialty": "Street & Urban",
+        "bio": "Capturing the raw energy and stories of the city streets.",
+        "email": "kevin.song@google.com",
+        "phone": "+91 94567 89012",
+        "image": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=400",
+        "portfolio": [
+            "https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?auto=format&fit=crop&q=80&w=600",
+            "https://images.unsplash.com/photo-1477322524744-0eece9e79640?auto=format&fit=crop&q=80&w=600"
         ]
     }
 ]
@@ -52,7 +87,10 @@ def home():
 def register():
     if request.method == "POST":
         name = request.form.get("name", "New User")
+        email = request.form.get("email", "client@example.com")
         session["client_name"] = name
+        session["client_email"] = email
+        session["client_phone"] = request.form.get("phone", "+91 00000 00000")
         session["client_id"] = 1
         return redirect("/dashboard")
     return render_template("register.html")
@@ -62,6 +100,8 @@ def login():
     if request.method == "POST":
         email = request.form.get("email", "client@example.com")
         session["client_name"] = email.split('@')[0].capitalize() if email else "Client"
+        session["client_email"] = email
+        session["client_phone"] = "+91 99999 88888"
         session["client_id"] = 1
         return redirect("/dashboard")
     return render_template("login.html")
@@ -75,7 +115,28 @@ def logout():
 def dashboard():
     if "client_id" not in session:
         return redirect("/login")
-    return render_template("dashboard.html", bookings=mock_bookings)
+
+    conn = get_db()
+    bookings = conn.execute(
+        "SELECT * FROM bookings WHERE client_id = ? ORDER BY id DESC",
+        (session["client_id"],)
+    ).fetchall()
+    conn.close()
+    return render_template("dashboard.html", bookings=bookings)
+
+@app.route("/profile/edit", methods=["GET", "POST"])
+def edit_profile():
+    if "client_id" not in session:
+        return redirect("/login")
+
+    if request.method == "POST":
+        session["client_name"] = request.form.get("name")
+        session["client_email"] = request.form.get("email")
+        session["client_phone"] = request.form.get("phone")
+        flash("Profile updated successfully!", "success")
+        return redirect("/dashboard")
+
+    return render_template("profile_edit.html")
 
 @app.route("/book", methods=["GET", "POST"])
 def book():
@@ -89,16 +150,16 @@ def book():
         message = request.form.get("message", "")
         photographer_id = request.form.get("photographer_id", "")
 
-        mock_bookings.append({
-            "id": len(mock_bookings) + 1,
-            "photographer_id": photographer_id,
-            "shoot_type": shoot_type,
-            "shoot_date": shoot_date,
-            "location": location,
-            "message": message,
-            "status": "Pending",
-            "submitted_at": datetime.now().strftime("%Y-%m-%d")
-        })
+        conn = get_db()
+        conn.execute(
+            """INSERT INTO bookings
+               (client_id, photographer_id, shoot_type, shoot_date, location, message, status, submitted_at)
+               VALUES (?, ?, ?, ?, ?, ?, 'Pending', ?)""",
+            (session["client_id"], photographer_id, shoot_type, shoot_date, location, message,
+             datetime.now().strftime("%Y-%m-%d"))
+        )
+        conn.commit()
+        conn.close()
         return redirect("/success")
 
     return render_template("book.html", photographers=photographers, preselected_id=request.args.get("photographer_id", type=int))
